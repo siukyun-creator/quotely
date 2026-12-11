@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f5f0">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <title>QUOTELY — 오늘의 문장</title>
 <style>
 :root{--bg:#f7f5f0;--paper:#fffefa;--ink:#242820;--muted:#85877e;--line:#e9e6de;--green:#536b55;--soft:#edf1e9;--gold:#b18b50;--shadow:0 18px 55px #3138270c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans KR",system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:#f7f5f0eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.nav{display:flex;justify-content:space-between;align-items:center}.logo{font-size:18px;font-weight:900;letter-spacing:.19em}.logo span{color:var(--green)}.navnote{font-size:10px;letter-spacing:.16em;color:var(--muted)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans KR",system-ui,sans-serif}button,input{font:inherit}[hidden]{display:none!important}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:#f7f5f0eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.nav{display:flex;justify-content:space-between;align-items:center;gap:16px}.navlinks{display:flex;gap:7px;flex-wrap:wrap}.navtab{border:1px solid var(--line);background:#fffefa;color:var(--muted);padding:9px 13px;border-radius:10px;font-size:11px;font-weight:800}.navtab.active{background:var(--green);border-color:var(--green);color:white}.logo{font-size:18px;font-weight:900;letter-spacing:.19em}.logo span{color:var(--green)}.navnote{font-size:10px;letter-spacing:.16em;color:var(--muted)}
 main{padding:58px 0 90px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center;margin-bottom:42px}.eyebrow{font-size:10px;letter-spacing:.24em;color:var(--green);font-weight:850}.hero h1{font-family:Georgia,"Noto Serif KR",serif;font-weight:500;font-size:clamp(42px,6vw,70px);letter-spacing:-.065em;line-height:1.13;margin:16px 0}.hero p{color:var(--muted);font-size:14px;line-height:1.8;margin:0}.hero-art{min-height:255px;background:#e9ede5;border-radius:28px;display:grid;place-items:center;padding:28px;position:relative;overflow:hidden}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #cbd5c7;border-radius:50%;width:270px;height:270px}.hero-art:after{width:210px;height:210px}.artquote{z-index:1;text-align:center;font-family:Georgia,"Noto Serif KR",serif;font-size:23px;line-height:1.7;color:#3d5140;max-width:300px}.artquote small{display:block;font-family:inherit;font-size:11px;letter-spacing:.12em;color:#788a78;margin-top:15px}
 .daily{background:var(--paper);border:1px solid var(--line);border-radius:25px;padding:32px 36px;box-shadow:var(--shadow);margin-bottom:30px}.dailyhead{display:flex;justify-content:space-between;gap:12px;align-items:center}.label{font-size:10px;letter-spacing:.18em;color:var(--green);font-weight:850}.dailydate{font-size:11px;color:var(--muted)}.dailyquote{font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(23px,3vw,34px);line-height:1.65;letter-spacing:-.04em;margin:25px 0 13px}.author{color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.action{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;color:#596254;font-size:11px;font-weight:750}.action.primary{background:var(--green);border-color:var(--green);color:white}.action:hover{filter:brightness(.97)}
 .controls{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:30px 0 16px;flex-wrap:wrap}.categories{display:flex;gap:6px;flex-wrap:wrap}.cat{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 13px;border-radius:9px;font-size:11px;font-weight:750}.cat.active{background:var(--soft);color:var(--green);border-color:#dfe6da}.search{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:11px 13px;min-width:210px;font-size:12px;outline:none}.search:focus{border-color:#9eaf9c}
 .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 14px}.sectionhead h2{font-size:17px;letter-spacing:-.04em;margin:0}.count{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.quote-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:21px;min-height:190px;display:flex;flex-direction:column;box-shadow:0 5px 20px #31382708}.quote-card blockquote{font-family:Georgia,"Noto Serif KR",serif;font-size:17px;line-height:1.75;letter-spacing:-.035em;margin:0 0 18px}.quote-card .by{font-size:11px;color:var(--muted);margin-top:auto}.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.pill{font-size:10px;color:var(--green);background:var(--soft);padding:5px 8px;border-radius:6px}.iconbtn{border:0;background:transparent;color:#92968b;font-size:17px;padding:2px 5px}.iconbtn.saved{color:var(--gold)}.empty{grid-column:1/-1;text-align:center;padding:50px 15px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:16px;font-size:13px}
-footer{text-align:center;color:#a0a197;font-size:10px;line-height:1.8;margin-top:45px}
+.worldpage{padding:48px 0 80px}.worldhero{margin-bottom:24px}.worldhero h1{font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(36px,5vw,56px);font-weight:500;letter-spacing:-.05em;margin:10px 0}.worldhero p{color:var(--muted);font-size:13px;line-height:1.8}.worldlayout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:18px}.mapbox,.countrybox{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}#worldMap{height:570px;width:100%;background:#e8eee8}.countrybox{padding:22px;min-height:300px}.countrybox h2{font-family:Georgia,"Noto Serif KR",serif;font-size:27px;margin:8px 0}.countrybox p{color:var(--muted);font-size:12px;line-height:1.8}.countryflag{font-size:48px}.countryfacts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}.fact{background:#f4f5f0;padding:12px;border-radius:12px}.fact small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.fact strong{font-size:13px}.worldsearch{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;outline:none}.worldhint{color:var(--muted);font-size:11px;line-height:1.7;margin-top:14px}@media(max-width:760px){.worldlayout{grid-template-columns:1fr}#worldMap{height:420px}.nav{align-items:flex-start}.navnote{display:none}}footer{text-align:center;color:#a0a197;font-size:10px;line-height:1.8;margin-top:45px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{min-height:190px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.daily{padding:25px}}@media(max-width:520px){.wrap{width:calc(100% - 26px)}main{padding-top:35px}.grid{grid-template-columns:1fr}.navnote{display:none}.controls{align-items:stretch}.search{width:100%}.daily{padding:22px}.hero h1{font-size:48px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><div class="logo">QUOTE<span>LY</span></div><div class="navnote">WORDS TO KEEP · MOMENTS TO REMEMBER</div></div></header>
+<header><div class="wrap nav"><div class="logo">QUOTE<span>LY</span></div><div class="navlinks"><button class="navtab active" id="quotesTab">명언</button><button class="navtab" id="worldTab">세계 탐험</button></div><div class="navnote">WORDS TO KEEP · EXPLORE THE WORLD</div></div></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">A LITTLE WISDOM, EVERY DAY</div><h1>마음에 남는<br>문장을 모으다.</h1><p>잠깐 멈춰 읽고, 오래 간직하고 싶은 말들.<br>오늘의 마음에 어울리는 문장을 찾아보세요.</p></div><div class="hero-art"><div class="artquote">“작은 걸음이라도<br>계속 나아가면 된다.”<small>QUOTELY COLLECTION</small></div></div></section>
 <section class="daily"><div class="dailyhead"><span class="label">TODAY'S QUOTE</span><span class="dailydate" id="todayDate"></span></div><div class="dailyquote" id="dailyQuote"></div><div class="author" id="dailyAuthor"></div><div class="actions"><button class="action primary" id="randomBtn">↻ 다른 명언 보기</button><button class="action" id="dailyCopy">문장 복사</button><button class="action" id="dailySave">☆ 즐겨찾기</button></div></section>
@@ -27,6 +28,8 @@ footer{text-align:center;color:#a0a197;font-size:10px;line-height:1.8;margin-top
 <section class="grid" id="quoteGrid"></section>
 <footer>QUOTELY · 좋은 문장은 오래 남습니다.<br>고전 문헌과 희곡에서 확인할 수 있는 문장을 수록했습니다. 한국어 문장은 원문을 바탕으로 이해하기 쉽게 옮긴 번역 또는 요약이며, 판본에 따라 표현이 다를 수 있습니다.</footer>
 </main>
+<section class="worldpage wrap" id="worldPage" hidden><div class="worldhero"><div class="eyebrow">EXPLORE THE WORLD</div><h1>세계를 탐험하다.</h1><p>지도에서 나라를 선택해 보세요. 국기와 수도, 인구, 언어, 통화 등 기본 정보를 확인할 수 있어요.</p></div><div class="worldlayout"><div class="mapbox"><div id="worldMap" role="application" aria-label="세계 지도"></div></div><aside class="countrybox"><div class="label">COUNTRY GUIDE</div><input class="worldsearch" id="countrySearch" placeholder="국가 이름 검색 (예: 대한민국, Japan)" autocomplete="off"><div id="countryInfo"><div class="countryflag">🌍</div><h2>어디부터 탐험할까요?</h2><p>지도에서 국가를 누르거나 위 검색창에 국가 이름을 입력해 보세요.</p></div><div class="worldhint">지도 데이터: Natural Earth 기반 국가 경계 자료 · 국가 정보: REST Countries</div></aside></div></section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const quotes=[
 {q:"배우고 때때로 익히면 또한 기쁘지 아니한가?",a:"공자 · 논어 1.1",c:"공부"},
@@ -79,6 +82,40 @@ $("search").addEventListener("input",render);
 $("randomBtn").addEventListener("click",()=>{dailyIndex=Math.floor(Math.random()*quotes.length);showDaily();});
 $("dailyCopy").addEventListener("click",()=>copyText(quotes[dailyIndex].q));
 $("dailySave").addEventListener("click",()=>{const q=quotes[dailyIndex];saved.has(key(q))?saved.delete(key(q)):saved.add(key(q));save();showDaily();render();});
+
+
+const quotesPage=document.querySelector("main"),worldPage=document.getElementById("worldPage");
+const quotesTab=document.getElementById("quotesTab"),worldTab=document.getElementById("worldTab");
+let worldMap=null,worldLayer=null,countryFeatures=[];
+function showPage(page){const world=page==="world";quotesPage.hidden=world;worldPage.hidden=!world;quotesTab.classList.toggle("active",!world);worldTab.classList.toggle("active",world);if(world&&!worldMap){initWorldMap();}if(world&&worldMap)setTimeout(()=>worldMap.invalidateSize(),100);}
+quotesTab.addEventListener("click",()=>showPage("quotes"));worldTab.addEventListener("click",()=>showPage("world"));
+const countryAliases={"대한민국":"South Korea","한국":"South Korea","미국":"United States","영국":"United Kingdom","일본":"Japan","중국":"China","독일":"Germany","프랑스":"France","캐나다":"Canada","호주":"Australia","브라질":"Brazil","인도":"India","러시아":"Russia","이탈리아":"Italy","스페인":"Spain","멕시코":"Mexico","뉴질랜드":"New Zealand","이집트":"Egypt","남아프리카":"South Africa"};
+function countryName(f){const p=f.properties||{};return p.ADMIN||p.name||p.name_en||p.NAME||"Unknown";}
+function initWorldMap(){
+ if(!window.L){document.getElementById("worldMap").innerHTML="<p style='padding:20px'>지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>";return;}
+ worldMap=L.map("worldMap",{worldCopyJump:true}).setView([20,0],2);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; OpenStreetMap'}).addTo(worldMap);
+ fetch("https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson").then(r=>{if(!r.ok)throw Error("map");return r.json();}).then(data=>{
+ countryFeatures=data.features||[];
+ worldLayer=L.geoJSON(data,{style:()=>({color:"#82947e",weight:1,fillColor:"#cbd8c6",fillOpacity:.48}),onEachFeature:(feature,layer)=>{const name=countryName(feature);layer.bindTooltip(name);layer.on({mouseover:e=>e.target.setStyle({fillColor:"#8da78a",fillOpacity:.85,weight:2}),mouseout:e=>worldLayer.resetStyle(e.target),click:()=>loadCountry(name)});}}).addTo(worldMap);
+ }).catch(()=>{document.getElementById("worldMap").innerHTML="<p style='padding:20px'>세계 지도를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>";});
+}
+function displayCountry(c){
+ const el=document.getElementById("countryInfo");
+ const languages=Object.values(c.languages||{}).join(", ")||"정보 없음";
+ const currencies=Object.values(c.currencies||{}).map(x=>x.name).join(", ")||"정보 없음";
+ const population=Number(c.population||0).toLocaleString("ko-KR");
+ el.innerHTML='<div class="countryflag">'+(c.flag||"🌍")+'</div><h2>'+c.translations?.kor?.common||c.name?.common||"국가"+'</h2>';
+ const title=c.translations?.kor?.common||c.name?.common||"국가";
+ el.innerHTML='<div class="countryflag">'+(c.flag||"🌍")+'</div><h2>'+title+'</h2><p>'+((c.name?.official)||"")+'</p><div class="countryfacts"><div class="fact"><small>수도</small><strong>'+(c.capital||["정보 없음"]).join(", ")+'</strong></div><div class="fact"><small>대륙</small><strong>'+(c.region||"정보 없음")+'</strong></div><div class="fact"><small>인구</small><strong>'+population+'</strong></div><div class="fact"><small>면적</small><strong>'+Number(c.area||0).toLocaleString("ko-KR")+' km²</strong></div><div class="fact"><small>언어</small><strong>'+languages+'</strong></div><div class="fact"><small>통화</small><strong>'+currencies+'</strong></div></div><p style="margin-top:16px">시간대: '+(c.timezones||[]).join(", ")+'</p>';
+}
+async function loadCountry(name){
+ const searchName=countryAliases[name]||name;
+ const el=document.getElementById("countryInfo");el.innerHTML="<p>국가 정보를 불러오는 중...</p>";
+ try{let r=await fetch("https://restcountries.com/v3.1/name/"+encodeURIComponent(searchName)+"?fullText=true");if(!r.ok)r=await fetch("https://restcountries.com/v3.1/name/"+encodeURIComponent(searchName));if(!r.ok)throw Error("country");const data=await r.json();displayCountry(data[0]);}
+ catch(e){el.innerHTML="<div class='countryflag'>🌐</div><h2>"+name+"</h2><p>국가 정보를 불러오지 못했어요. 국가 이름을 영어로 검색해 보세요.</p>";}
+}
+document.getElementById("countrySearch").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.value.trim())loadCountry(e.target.value.trim());});
 
 chooseDaily();renderCats();render();
 </script>

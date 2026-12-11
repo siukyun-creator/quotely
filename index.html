@@ -61,8 +61,8 @@ const quotes=[
 {q:"시간이 부족한 것이 아니라, 많은 시간을 낭비하는 것이다.",a:"세네카 · 인생의 짧음에 관하여 1장",c:"노력"},
 {q:"우리는 시간이 짧은 것이 아니라 많은 시간을 낭비한다.",a:"세네카 · 인생의 짧음에 관하여 1장",c:"인생"}
 ];
-const cats=["전체","인생","성공","노력","공부","우정","행복","도전","위로"];
-let active="전체",dailyIndex=0;
+const cats=["전체 명언","인생","성공","노력","공부","우정","행복","도전","위로"];
+let active="전체 명언",dailyIndex=0;
 let saved; try{saved=new Set(JSON.parse(localStorage.getItem("quotely_saved")||"[]"));}catch(e){saved=new Set();}
 const $=id=>document.getElementById(id);
 function key(q){return q.q}
@@ -72,14 +72,14 @@ function showDaily(){const q=quotes[dailyIndex];$("dailyQuote").textContent="“
 function copyText(t){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(t).then(()=>alert("명언을 복사했어요.")).catch(()=>fallbackCopy(t));}else fallbackCopy(t);}
 function fallbackCopy(t){const el=document.createElement("textarea");el.value=t;document.body.append(el);el.select();document.execCommand("copy");el.remove();alert("명언을 복사했어요.");}
 function renderCats(){$("categories").innerHTML=cats.map(c=>'<button class="cat '+(active===c?"active":"")+'" data-cat="'+c+'">'+c+'</button>').join("")+'<button class="cat '+(active==="즐겨찾기"?"active":"")+'" data-cat="즐겨찾기">★ 즐겨찾기</button>';}
-function render(){const query=$("search").value.trim().toLowerCase();const list=quotes.map((q,i)=>({...q,i})).filter(q=>(active==="전체"||active==="즐겨찾기"||q.c===active)&&(active!=="즐겨찾기"||saved.has(key(q)))&&(!query||(q.q+" "+q.a+" "+q.c).toLowerCase().includes(query)));$("listTitle").textContent=active==="즐겨찾기"?"즐겨찾기한 명언":active==="전체"?"모든 명언":active+" 명언";$("count").textContent=list.length+"개";$("quoteGrid").innerHTML=list.length?list.map(q=>'<article class="quote-card"><blockquote>“'+q.q+'”</blockquote><div class="by">— '+q.a+'</div><div class="cardfoot"><span class="pill">'+q.c+'</span><span><button class="iconbtn '+(saved.has(key(q))?"saved":"")+'" data-save="'+q.i+'" aria-label="즐겨찾기">'+(saved.has(key(q))?"★":"☆")+'</button><button class="iconbtn" data-copy="'+q.i+'" aria-label="복사">▢</button></span></div></article>').join(""):'<div class="empty">조건에 맞는 명언이 없어요.</div>';}
+function render(){const query=$("search").value.trim().toLowerCase();const list=quotes.map((q,i)=>({...q,i})).filter(q=>(active==="전체 명언"||active==="즐겨찾기"||q.c===active)&&(active!=="즐겨찾기"||saved.has(key(q)))&&(!query||(q.q+" "+q.a+" "+q.c).toLowerCase().includes(query)));$("listTitle").textContent=active==="즐겨찾기"?"즐겨찾기한 명언":active==="전체 명언"?"모든 명언":active+" 명언";$("count").textContent=list.length+"개";$("quoteGrid").innerHTML=list.length?list.map(q=>'<article class="quote-card"><blockquote>“'+q.q+'”</blockquote><div class="by">— '+q.a+'</div><div class="cardfoot"><span class="pill">'+q.c+'</span><span><button class="iconbtn '+(saved.has(key(q))?"saved":"")+'" data-save="'+q.i+'" aria-label="즐겨찾기">'+(saved.has(key(q))?"★":"☆")+'</button><button class="iconbtn" data-copy="'+q.i+'" aria-label="복사">▢</button></span></div></article>').join(""):'<div class="empty">조건에 맞는 명언이 없어요.</div>';}
 $("categories").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;active=b.dataset.cat;renderCats();render();});
 $("quoteGrid").addEventListener("click",e=>{const s=e.target.closest("[data-save]"),c=e.target.closest("[data-copy]");if(s){const q=quotes[Number(s.dataset.save)];saved.has(key(q))?saved.delete(key(q)):saved.add(key(q));save();render();showDaily();}if(c)copyText(quotes[Number(c.dataset.copy)].q);});
 $("search").addEventListener("input",render);
 $("randomBtn").addEventListener("click",()=>{dailyIndex=Math.floor(Math.random()*quotes.length);showDaily();});
 $("dailyCopy").addEventListener("click",()=>copyText(quotes[dailyIndex].q));
 $("dailySave").addEventListener("click",()=>{const q=quotes[dailyIndex];saved.has(key(q))?saved.delete(key(q)):saved.add(key(q));save();showDaily();render();});
-$("categories").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;active=b.dataset.cat;renderCats();render();});
+
 chooseDaily();renderCats();render();
 </script>
 </body></html>

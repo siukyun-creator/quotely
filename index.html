@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5f0">
+<title>QUOTELY — 오늘의 문장</title>
+<style>
+:root{--bg:#f7f5f0;--paper:#fffefa;--ink:#242820;--muted:#85877e;--line:#e9e6de;--green:#536b55;--soft:#edf1e9;--gold:#b18b50;--shadow:0 18px 55px #3138270c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans KR",system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:#f7f5f0eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.nav{display:flex;justify-content:space-between;align-items:center}.logo{font-size:18px;font-weight:900;letter-spacing:.19em}.logo span{color:var(--green)}.navnote{font-size:10px;letter-spacing:.16em;color:var(--muted)}
+main{padding:58px 0 90px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center;margin-bottom:42px}.eyebrow{font-size:10px;letter-spacing:.24em;color:var(--green);font-weight:850}.hero h1{font-family:Georgia,"Noto Serif KR",serif;font-weight:500;font-size:clamp(42px,6vw,70px);letter-spacing:-.065em;line-height:1.13;margin:16px 0}.hero p{color:var(--muted);font-size:14px;line-height:1.8;margin:0}.hero-art{min-height:255px;background:#e9ede5;border-radius:28px;display:grid;place-items:center;padding:28px;position:relative;overflow:hidden}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #cbd5c7;border-radius:50%;width:270px;height:270px}.hero-art:after{width:210px;height:210px}.artquote{z-index:1;text-align:center;font-family:Georgia,"Noto Serif KR",serif;font-size:23px;line-height:1.7;color:#3d5140;max-width:300px}.artquote small{display:block;font-family:inherit;font-size:11px;letter-spacing:.12em;color:#788a78;margin-top:15px}
+.daily{background:var(--paper);border:1px solid var(--line);border-radius:25px;padding:32px 36px;box-shadow:var(--shadow);margin-bottom:30px}.dailyhead{display:flex;justify-content:space-between;gap:12px;align-items:center}.label{font-size:10px;letter-spacing:.18em;color:var(--green);font-weight:850}.dailydate{font-size:11px;color:var(--muted)}.dailyquote{font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(23px,3vw,34px);line-height:1.65;letter-spacing:-.04em;margin:25px 0 13px}.author{color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.action{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;color:#596254;font-size:11px;font-weight:750}.action.primary{background:var(--green);border-color:var(--green);color:white}.action:hover{filter:brightness(.97)}
+.controls{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:30px 0 16px;flex-wrap:wrap}.categories{display:flex;gap:6px;flex-wrap:wrap}.cat{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 13px;border-radius:9px;font-size:11px;font-weight:750}.cat.active{background:var(--soft);color:var(--green);border-color:#dfe6da}.search{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:11px 13px;min-width:210px;font-size:12px;outline:none}.search:focus{border-color:#9eaf9c}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 14px}.sectionhead h2{font-size:17px;letter-spacing:-.04em;margin:0}.count{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.quote-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:21px;min-height:190px;display:flex;flex-direction:column;box-shadow:0 5px 20px #31382708}.quote-card blockquote{font-family:Georgia,"Noto Serif KR",serif;font-size:17px;line-height:1.75;letter-spacing:-.035em;margin:0 0 18px}.quote-card .by{font-size:11px;color:var(--muted);margin-top:auto}.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.pill{font-size:10px;color:var(--green);background:var(--soft);padding:5px 8px;border-radius:6px}.iconbtn{border:0;background:transparent;color:#92968b;font-size:17px;padding:2px 5px}.iconbtn.saved{color:var(--gold)}.empty{grid-column:1/-1;text-align:center;padding:50px 15px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:16px;font-size:13px}
+footer{text-align:center;color:#a0a197;font-size:10px;line-height:1.8;margin-top:45px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{min-height:190px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.daily{padding:25px}}@media(max-width:520px){.wrap{width:calc(100% - 26px)}main{padding-top:35px}.grid{grid-template-columns:1fr}.navnote{display:none}.controls{align-items:stretch}.search{width:100%}.daily{padding:22px}.hero h1{font-size:48px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="logo">QUOTE<span>LY</span></div><div class="navnote">WORDS TO KEEP · MOMENTS TO REMEMBER</div></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">A LITTLE WISDOM, EVERY DAY</div><h1>마음에 남는<br>문장을 모으다.</h1><p>잠깐 멈춰 읽고, 오래 간직하고 싶은 말들.<br>오늘의 마음에 어울리는 문장을 찾아보세요.</p></div><div class="hero-art"><div class="artquote">“작은 걸음이라도<br>계속 나아가면 된다.”<small>QUOTELY COLLECTION</small></div></div></section>
+<section class="daily"><div class="dailyhead"><span class="label">TODAY'S QUOTE</span><span class="dailydate" id="todayDate"></span></div><div class="dailyquote" id="dailyQuote"></div><div class="author" id="dailyAuthor"></div><div class="actions"><button class="action primary" id="randomBtn">↻ 다른 명언 보기</button><button class="action" id="dailyCopy">문장 복사</button><button class="action" id="dailySave">☆ 즐겨찾기</button></div></section>
+<div class="controls"><div class="categories" id="categories"></div><input class="search" id="search" placeholder="명언이나 인물 검색..." autocomplete="off"></div>
+<div class="sectionhead"><h2 id="listTitle">모든 명언</h2><span class="count" id="count"></span></div>
+<section class="grid" id="quoteGrid"></section>
+<footer>QUOTELY · 좋은 문장은 오래 남습니다.<br>널리 알려진 격언과 짧은 문장으로 구성된 개인 감상용 모음집입니다. 일부 문구는 의역 또는 출처가 불확실할 수 있습니다.</footer>
+</main>
+<script>
+const quotes=[
+{q:"천 리 길도 한 걸음부터 시작된다.",a:"노자에게서 전해지는 격언",c:"인생"},
+{q:"배움에는 끝이 없다.",a:"격언",c:"공부"},
+{q:"오늘 걷지 않으면 내일은 뛰어야 한다.",a:"격언",c:"노력"},
+{q:"시작이 반이다.",a:"아리스토텔레스에게 귀속되는 격언",c:"도전"},
+{q:"실패는 성공으로 가는 과정의 일부다.",a:"격언",c:"도전"},
+{q:"행복은 이미 가진 것에 감사하는 마음에서 자란다.",a:"격언",c:"행복"},
+{q:"친구란 기쁨을 두 배로 하고 슬픔을 반으로 한다.",a:"격언",c:"우정"},
+{q:"지식에 투자하는 것이 가장 좋은 이자를 낸다.",a:"벤저민 프랭클린에게 귀속되는 말",c:"공부"},
+{q:"위대한 일은 작은 일들이 모여 이루어진다.",a:"빈센트 반 고흐에게 귀속되는 말",c:"노력"},
+{q:"자신을 이기는 사람이 가장 강한 사람이다.",a:"격언",c:"성공"},
+{q:"꿈을 꾸는 것을 멈추지 마라.",a:"격언",c:"도전"},
+{q:"어제보다 나은 오늘을 만드는 것이 성장이다.",a:"QUOTELY",c:"성공"},
+{q:"천천히 가도 괜찮다. 멈추지만 않으면 된다.",a:"격언",c:"위로"},
+{q:"마음이 있는 곳에 길이 있다.",a:"격언",c:"인생"},
+{q:"좋은 생각은 좋은 행동의 시작이다.",a:"격언",c:"성공"},
+{q:"어려움은 때로 새로운 가능성을 보여준다.",a:"QUOTELY",c:"위로"},
+{q:"함께 웃을 수 있는 사람이 곁에 있다는 건 큰 선물이다.",a:"QUOTELY",c:"우정"},
+{q:"모르는 것을 아는 것이 배움의 첫걸음이다.",a:"격언",c:"공부"},
+{q:"작은 친절은 세상을 따뜻하게 만든다.",a:"격언",c:"행복"},
+{q:"용기는 두려움이 없는 것이 아니라 두려움을 넘어서는 것이다.",a:"격언",c:"도전"},
+{q:"성공은 매일 반복하는 작은 노력의 합이다.",a:"로버트 콜리어에게 귀속되는 말",c:"노력"},
+{q:"가장 어두운 밤도 끝나고 해는 떠오른다.",a:"빅토르 위고에게 귀속되는 말",c:"위로"},
+{q:"행복은 목적지가 아니라 여행하는 방식이다.",a:"격언",c:"행복"},
+{q:"좋은 질문은 지혜의 시작이다.",a:"격언",c:"공부"},
+{q:"나답게 살아가는 것이 가장 멋진 모습이다.",a:"QUOTELY",c:"인생"},
+{q:"한 번에 하나씩, 차근차근 해내면 된다.",a:"QUOTELY",c:"노력"},
+{q:"서로 다름을 인정할 때 우정은 깊어진다.",a:"QUOTELY",c:"우정"},
+{q:"기회는 준비된 마음에 더 잘 보인다.",a:"루이 파스퇴르에게 귀속되는 말",c:"성공"},
+{q:"새로운 길은 첫발을 내딛는 순간 열린다.",a:"QUOTELY",c:"도전"},
+{q:"오늘의 작은 기쁨을 놓치지 말자.",a:"QUOTELY",c:"행복"}
+];
+const cats=["전체","인생","성공","노력","공부","우정","행복","도전","위로"];
+let active="전체",dailyIndex=0;
+const saved=new Set(JSON.parse(localStorage.getItem("quotely_saved")||"[]"));
+const $=id=>document.getElementById(id);
+function key(q){return q.q}
+function save(){localStorage.setItem("quotely_saved",JSON.stringify([...saved]));}
+function chooseDaily(){dailyIndex=Math.floor((new Date().setHours(0,0,0,0)/86400000)%quotes.length);showDaily();}
+function showDaily(){const q=quotes[dailyIndex];$("dailyQuote").textContent="“"+q.q+"”";$("dailyAuthor").textContent="— "+q.a;$("dailyDate").textContent=new Intl.DateTimeFormat("ko-KR",{year:"numeric",month:"long",day:"numeric"}).format(new Date());$("dailySave").textContent=saved.has(key(q))?"★ 저장됨":"☆ 즐겨찾기";}
+function copyText(t){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(t).then(()=>alert("명언을 복사했어요.")).catch(()=>fallbackCopy(t));}else fallbackCopy(t);}
+function fallbackCopy(t){const el=document.createElement("textarea");el.value=t;document.body.append(el);el.select();document.execCommand("copy");el.remove();alert("명언을 복사했어요.");}
+function renderCats(){$("categories").innerHTML=cats.map(c=>'<button class="cat '+(active===c?"active":"")+'" data-cat="'+c+'">'+(c==="전체"?"전체":c)+'</button>').join("");}
+function render(){const query=$("search").value.trim().toLowerCase();const list=quotes.map((q,i)=>({...q,i})).filter(q=>(active==="전체"||active==="즐겨찾기"?true:q.c===active)&&(active!=="즐겨찾기"||saved.has(key(q)))&&(!query||(q.q+" "+q.a+" "+q.c).toLowerCase().includes(query)));$("listTitle").textContent=active==="즐겨찾기"?"즐겨찾기한 명언":active==="전체"?"모든 명언":active+" 명언";$("count").textContent=list.length+"개";$("quoteGrid").innerHTML=list.length?list.map(q=>'<article class="quote-card"><blockquote>“'+q.q+'”</blockquote><div class="by">— '+q.a+'</div><div class="cardfoot"><span class="pill">'+q.c+'</span><span><button class="iconbtn '+(saved.has(key(q))?"saved":"")+'" data-save="'+q.i+'" aria-label="즐겨찾기">'+(saved.has(key(q))?"★":"☆")+'</button><button class="iconbtn" data-copy="'+q.i+'" aria-label="복사">▢</button></span></div></article>').join(""):'<div class="empty">조건에 맞는 명언이 없어요.</div>';}
+$("categories").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;active=b.dataset.cat;renderCats();render();});
+$("quoteGrid").addEventListener("click",e=>{const s=e.target.closest("[data-save]"),c=e.target.closest("[data-copy]");if(s){const q=quotes[Number(s.dataset.save)];saved.has(key(q))?saved.delete(key(q)):saved.add(key(q));save();render();showDaily();}if(c)copyText(quotes[Number(c.dataset.copy)].q);});
+$("search").addEventListener("input",render);
+$("randomBtn").addEventListener("click",()=>{dailyIndex=Math.floor(Math.random()*quotes.length);showDaily();});
+$("dailyCopy").addEventListener("click",()=>copyText(quotes[dailyIndex].q));
+$("dailySave").addEventListener("click",()=>{const q=quotes[dailyIndex];saved.has(key(q))?saved.delete(key(q)):saved.add(key(q));save();showDaily();render();});
+$("categories").insertAdjacentHTML("beforeend",'<button class="cat" data-cat="즐겨찾기">★ 즐겨찾기</button>');
+chooseDaily();renderCats();render();
+</script>
+</body></html>
